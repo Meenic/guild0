@@ -1,4 +1,4 @@
-Checkpoint: 16/21 resolved or deferred. Completed DOC-001 and DEP-003; verifying.
+Checkpoint: 17/21 resolved or deferred. Completed DOC-002; verifying.
 
 # Codebase Audit
 
@@ -40,7 +40,7 @@ Checkpoint: 16/21 resolved or deferred. Completed DOC-001 and DEP-003; verifying
 ## Documentation
 
 - [x] DOC-001 (med): Root setup docs do not mention Corepack/project pnpm version enforcement or the env requirements needed for build/type checks from a fresh clone.
-- [ ] DOC-002 (med): `apps/web/AGENTS.md` contains generic stale verification commands (`bun run ...`) instead of the actual pnpm/Turbo commands in this repo.
+- [x] DOC-002 (med): `apps/web/AGENTS.md` contains generic stale verification commands (`bun run ...`) instead of the actual pnpm/Turbo commands in this repo.
 - [ ] DOC-003 (low): `SUMMARY.md` does not exist yet; create it at the end with changes by audit category plus bug/human-input summaries.
 
 ## Error Handling & Logging

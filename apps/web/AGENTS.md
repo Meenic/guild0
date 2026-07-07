@@ -95,13 +95,13 @@ When a framework API surprises you, check for an official codemod before hand-mi
 ## Before You're Done
 
 ```sh
-bun run lint
-bun run typecheck
-bun run build
-bun run check
+corepack pnpm format:check
+corepack pnpm lint
+corepack pnpm check-types
+corepack pnpm build
 ```
 
-(or whatever `package.json` actually defines here — check if these don't exist). Smoke-test what you touched, including the unhappy path: an unauthenticated or wrong-owner request to anything you changed, not just the happy one.
+(run from the repository root). Smoke-test what you touched, including the unhappy path: an unauthenticated or wrong-owner request to anything you changed, not just the happy one.
 
 ## The Short Version
 
