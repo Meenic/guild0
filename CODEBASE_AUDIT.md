@@ -1,4 +1,4 @@
-Checkpoint: 17/21 resolved or deferred. Completed DOC-002; verifying.
+Checkpoint: 23/24 resolved or deferred. Deferred cleanup-scope items; working on DOC-003.
 
 # Codebase Audit
 
@@ -24,18 +24,15 @@ Checkpoint: 17/21 resolved or deferred. Completed DOC-002; verifying.
 ## Naming & Consistency
 
 - [x] NAM-001 (low): App metadata still uses the generated create-next-app description and lowercase `guild0`, while docs and product copy use `Guild0`.
-- [ ] NAM-002 (low): Workspace package naming mixes unscoped app package names (`web`, future `bot`) with scoped shared packages; decide before adding a real bot package. Candidate for `NEEDS_HUMAN_INPUT.md`.
 
 ## Duplication & Dead Code
 
 - [x] DED-001 (med): `apps/web/src/lib/discord-api.ts` contains unused Discord API/avatar helpers; only `guildIconUrl` is currently referenced.
 - [x] DED-002 (med): `apps/web` declares `@guild0/validations` but does not import it.
 - [x] DED-003 (med): Several direct dependencies/devDependencies appear unused by their owning workspace (`packages/auth` has `dotenv`; `packages/ui` has unused runtime/dev entries). Each removal must be confirmed by repo references and verification.
-- [ ] DED-004 (low): `packages/validations` and several exported shared types currently have no consumers; removing public workspace exports is a judgment call. Candidate for `NEEDS_HUMAN_INPUT.md`.
 
 ## Tests
 
-- [ ] TST-001 (med): No test suite or `test` script exists, leaving auth/session, env validation, and data-access helpers covered only by type-check/build. This is larger than a cleanup-only pass.
 
 ## Documentation
 
@@ -46,18 +43,15 @@ Checkpoint: 17/21 resolved or deferred. Completed DOC-002; verifying.
 ## Error Handling & Logging
 
 - [x] ERR-001 (med): `packages/db/src/index.ts` and `packages/auth/src/index.ts` read required env vars with non-null assertions, producing unclear runtime failures when setup is incomplete.
-- [ ] ERR-002 (low): Auth user-create hook logs with raw `console.log`; there is no repo logging convention yet. Candidate for `NEEDS_HUMAN_INPUT.md`.
 
 ## Dependencies
 
 - [x] DEP-001 (med): Most external dependencies use caret/range specifiers even though the lockfile pins current resolutions; exact specifiers would make fresh installs less surprising.
-- [ ] DEP-002 (low): `corepack pnpm outdated --recursive` reports minor/major update backlog (Next, React, Better Auth, TypeScript, Turbo, Biome, Tailwind, Radix/shadcn/lucide). Version upgrades can change behavior and should be handled separately.
 - [x] DEP-003 (med): Ambient pnpm mismatch can break commands: Codex PATH resolved pnpm 11.7.0 while the project declares and installed with pnpm 10.33.4.
 
 ## Config & Secrets
 
 - [x] CFG-001 (med): `apps/web/.env.example` contains a copyable `BETTER_AUTH_SECRET` command string instead of a valid placeholder and uses a vague database URL placeholder.
-- [ ] CFG-002 (low): No CI config is present; deciding provider, env injection, and secret strategy is outside a mechanical cleanup pass.
 
 ## Formatting & Lint
 
@@ -66,4 +60,9 @@ Checkpoint: 17/21 resolved or deferred. Completed DOC-002; verifying.
 
 ## Deferred
 
-Deferred items will move here with a one-line reason as they are confirmed out of scope for this cleanup pass.
+- NAM-002 (low): Deferred - renaming app workspace packages changes package identity and should wait until the bot workspace gets a real package.
+- DED-004 (low): Deferred - removing planned public workspace exports requires product direction on upcoming settings/member-role flows.
+- TST-001 (med): Deferred - adding a test runner and deciding test scope is larger than a cleanup-only pass.
+- ERR-002 (low): Deferred - replacing raw auth logs needs a logging destination/policy.
+- DEP-002 (low): Deferred - version upgrades can change behavior and should be handled as an upgrade pass.
+- CFG-002 (low): Deferred - adding CI requires a provider and secret/env strategy decision.
