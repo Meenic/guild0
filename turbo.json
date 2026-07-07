@@ -27,6 +27,9 @@
     "format": {
       "inputs": ["$TURBO_DEFAULT$"]
     },
+    "format:check": {
+      "inputs": ["$TURBO_DEFAULT$"]
+    },
     "check-types": {
       "dependsOn": ["^build"],
       "env": [

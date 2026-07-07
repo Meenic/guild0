@@ -9,6 +9,7 @@
     "start:web": "pnpm --filter web start",
     "lint": "turbo run lint",
     "format": "turbo run format",
+    "format:check": "turbo run format:check",
     "check-types": "turbo run check-types",
     "db:generate": "pnpm --filter @guild0/db db:generate",
     "db:migrate": "pnpm --filter @guild0/db db:migrate",

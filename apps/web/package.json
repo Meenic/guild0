@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "biome lint",
     "format": "biome format --write",
+    "format:check": "biome check --linter-enabled=false --assist-enabled=false",
     "check-types": "next typegen && tsc --noEmit"
   },
   "dependencies": {

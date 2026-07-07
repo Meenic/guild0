@@ -1,4 +1,4 @@
-Checkpoint: 1/21 resolved or deferred. Completed FMT-001; verifying.
+Checkpoint: 2/21 resolved or deferred. Completed FMT-002; verifying.
 
 # Codebase Audit
 
@@ -6,7 +6,8 @@ Checkpoint: 1/21 resolved or deferred. Completed FMT-001; verifying.
 
 - Package manager: `pnpm@10.33.4` via Corepack, matching `packageManager` in `package.json`.
 - Local command convention in this Codex environment: prepend `C:\nvm4w\nodejs` to `PATH` so Turbo package scripts resolve pnpm 10 instead of the ambient Codex pnpm 11 shim.
-- Lint/format check baseline: `corepack pnpm exec biome check .` - passes.
+- Lint: `corepack pnpm lint` - passes.
+- Format check: `corepack pnpm format:check` - passes.
 - Type-check baseline: `corepack pnpm check-types` - passes when pnpm 10 is first on `PATH`.
 - Build baseline: `corepack pnpm build` - passes when web env variables are supplied by local `.env.local` or exported in the shell.
 - Test suite: no test script, test runner config, or test files detected.
@@ -61,7 +62,7 @@ Checkpoint: 1/21 resolved or deferred. Completed FMT-001; verifying.
 ## Formatting & Lint
 
 - [x] FMT-001 (high): Workspace `lint` scripts run `biome lint --write`, so the nominal lint command can mutate source during verification.
-- [ ] FMT-002 (med): There is no explicit non-mutating format-check script; `format` only writes fixes.
+- [x] FMT-002 (med): There is no explicit non-mutating format-check script; `format` only writes fixes.
 
 ## Deferred
 
