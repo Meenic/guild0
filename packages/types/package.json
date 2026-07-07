@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "@guild0/tsconfig": "workspace:",
-    "typescript": "^5.9.2"
+    "typescript": "5.9.2"
   },
   "exports": {
     ".": "./src/index.ts",

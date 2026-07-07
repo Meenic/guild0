@@ -1,4 +1,4 @@
-Checkpoint: 6/21 resolved or deferred. Completed ERR-001; verifying.
+Checkpoint: 7/21 resolved or deferred. Completed DEP-001; verifying.
 
 # Codebase Audit
 
@@ -50,7 +50,7 @@ Checkpoint: 6/21 resolved or deferred. Completed ERR-001; verifying.
 
 ## Dependencies
 
-- [ ] DEP-001 (med): Most external dependencies use caret/range specifiers even though the lockfile pins current resolutions; exact specifiers would make fresh installs less surprising.
+- [x] DEP-001 (med): Most external dependencies use caret/range specifiers even though the lockfile pins current resolutions; exact specifiers would make fresh installs less surprising.
 - [ ] DEP-002 (low): `corepack pnpm outdated --recursive` reports minor/major update backlog (Next, React, Better Auth, TypeScript, Turbo, Biome, Tailwind, Radix/shadcn/lucide). Version upgrades can change behavior and should be handled separately.
 - [ ] DEP-003 (med): Ambient pnpm mismatch can break commands: Codex PATH resolved pnpm 11.7.0 while the project declares and installed with pnpm 10.33.4.
 

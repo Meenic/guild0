@@ -10,12 +10,12 @@
   },
   "dependencies": {
     "@guild0/db": "workspace:",
-    "better-auth": "^1.6.11"
+    "better-auth": "1.6.11"
   },
   "devDependencies": {
     "@guild0/tsconfig": "workspace:",
-    "@types/node": "^25.8.0",
-    "typescript": "^5.9.2"
+    "@types/node": "25.8.0",
+    "typescript": "5.9.2"
   },
   "exports": {
     ".": "./src/index.ts",
