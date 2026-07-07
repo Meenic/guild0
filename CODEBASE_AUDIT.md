@@ -1,4 +1,4 @@
-Checkpoint: 0/21 resolved or deferred. Audit complete; working on FMT-001.
+Checkpoint: 1/21 resolved or deferred. Completed FMT-001; verifying.
 
 # Codebase Audit
 
@@ -60,7 +60,7 @@ Checkpoint: 0/21 resolved or deferred. Audit complete; working on FMT-001.
 
 ## Formatting & Lint
 
-- [ ] FMT-001 (high): Workspace `lint` scripts run `biome lint --write`, so the nominal lint command can mutate source during verification.
+- [x] FMT-001 (high): Workspace `lint` scripts run `biome lint --write`, so the nominal lint command can mutate source during verification.
 - [ ] FMT-002 (med): There is no explicit non-mutating format-check script; `format` only writes fixes.
 
 ## Deferred
