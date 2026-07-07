@@ -14,7 +14,9 @@ Guild0 is in early development and is not production-ready yet. The dashboard, a
 | `apps/bot` | Planned Discord bot application |
 | `packages/auth` | Better Auth configuration and client helpers |
 | `packages/db` | Drizzle ORM schema, database client, and migrations |
+| `packages/types` | Shared TypeScript data shapes |
 | `packages/ui` | Shared Tailwind CSS and shadcn/ui-based components |
+| `packages/validations` | Shared Zod validation schemas |
 | `packages/tsconfig` | Shared TypeScript configuration |
 
 ## Stack
