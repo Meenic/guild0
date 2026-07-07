@@ -1,4 +1,4 @@
-Checkpoint: 2/21 resolved or deferred. Completed FMT-002; verifying.
+Checkpoint: 3/21 resolved or deferred. Completed DED-002; verifying.
 
 # Codebase Audit
 
@@ -29,7 +29,7 @@ Checkpoint: 2/21 resolved or deferred. Completed FMT-002; verifying.
 ## Duplication & Dead Code
 
 - [ ] DED-001 (med): `apps/web/src/lib/discord-api.ts` contains unused Discord API/avatar helpers; only `guildIconUrl` is currently referenced.
-- [ ] DED-002 (med): `apps/web` declares `@guild0/validations` but does not import it.
+- [x] DED-002 (med): `apps/web` declares `@guild0/validations` but does not import it.
 - [ ] DED-003 (med): Several direct dependencies/devDependencies appear unused by their owning workspace (`packages/auth` has `dotenv`; `packages/ui` has unused runtime/dev entries). Each removal must be confirmed by repo references and verification.
 - [ ] DED-004 (low): `packages/validations` and several exported shared types currently have no consumers; removing public workspace exports is a judgment call. Candidate for `NEEDS_HUMAN_INPUT.md`.
 
