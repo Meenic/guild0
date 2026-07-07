@@ -1,4 +1,4 @@
-Checkpoint: 10/21 resolved or deferred. Completed STR-005; verifying.
+Checkpoint: 11/21 resolved or deferred. Completed NAM-001; verifying.
 
 # Codebase Audit
 
@@ -23,7 +23,7 @@ Checkpoint: 10/21 resolved or deferred. Completed STR-005; verifying.
 
 ## Naming & Consistency
 
-- [ ] NAM-001 (low): App metadata still uses the generated create-next-app description and lowercase `guild0`, while docs and product copy use `Guild0`.
+- [x] NAM-001 (low): App metadata still uses the generated create-next-app description and lowercase `guild0`, while docs and product copy use `Guild0`.
 - [ ] NAM-002 (low): Workspace package naming mixes unscoped app package names (`web`, future `bot`) with scoped shared packages; decide before adding a real bot package. Candidate for `NEEDS_HUMAN_INPUT.md`.
 
 ## Duplication & Dead Code
