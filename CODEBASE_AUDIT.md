@@ -1,4 +1,4 @@
-Checkpoint: 11/21 resolved or deferred. Completed NAM-001; verifying.
+Checkpoint: 12/21 resolved or deferred. Completed STR-003; verifying.
 
 # Codebase Audit
 
@@ -17,7 +17,7 @@ Checkpoint: 11/21 resolved or deferred. Completed NAM-001; verifying.
 
 - [ ] STR-001 (med): Repo-level contributor/agent conventions are missing; guidance exists only under `apps/web/AGENTS.md`, so new contributors do not get monorepo-wide placement and command guidance from the root.
 - [ ] STR-002 (med): Root `README.md` workspace map omits `packages/types` and `packages/validations`, making shared-code ownership unclear.
-- [ ] STR-003 (low): shadcn hook aliases and the `@guild0/ui/hooks/*` export point at hook locations that are not tracked in the repo.
+- [x] STR-003 (low): shadcn hook aliases and the `@guild0/ui/hooks/*` export point at hook locations that are not tracked in the repo.
 - [x] STR-004 (low): `apps/web/src/app/(dashboard)/layout.tsx` is an empty pass-through layout with no current responsibility.
 - [x] STR-005 (low): `apps/web/src/components/auth/logout-button.tsx` is an orphaned component with no imports.
 
