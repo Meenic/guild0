@@ -1,4 +1,4 @@
-Checkpoint: 5/21 resolved or deferred. Completed DED-001; verifying.
+Checkpoint: 6/21 resolved or deferred. Completed ERR-001; verifying.
 
 # Codebase Audit
 
@@ -45,7 +45,7 @@ Checkpoint: 5/21 resolved or deferred. Completed DED-001; verifying.
 
 ## Error Handling & Logging
 
-- [ ] ERR-001 (med): `packages/db/src/index.ts` and `packages/auth/src/index.ts` read required env vars with non-null assertions, producing unclear runtime failures when setup is incomplete.
+- [x] ERR-001 (med): `packages/db/src/index.ts` and `packages/auth/src/index.ts` read required env vars with non-null assertions, producing unclear runtime failures when setup is incomplete.
 - [ ] ERR-002 (low): Auth user-create hook logs with raw `console.log`; there is no repo logging convention yet. Candidate for `NEEDS_HUMAN_INPUT.md`.
 
 ## Dependencies
