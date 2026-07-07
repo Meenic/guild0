@@ -1,4 +1,4 @@
-Checkpoint: 23/24 resolved or deferred. Deferred cleanup-scope items; working on DOC-003.
+Checkpoint: 24/24 resolved or deferred. Cleanup pass complete.
 
 # Codebase Audit
 
@@ -38,7 +38,7 @@ Checkpoint: 23/24 resolved or deferred. Deferred cleanup-scope items; working on
 
 - [x] DOC-001 (med): Root setup docs do not mention Corepack/project pnpm version enforcement or the env requirements needed for build/type checks from a fresh clone.
 - [x] DOC-002 (med): `apps/web/AGENTS.md` contains generic stale verification commands (`bun run ...`) instead of the actual pnpm/Turbo commands in this repo.
-- [ ] DOC-003 (low): `SUMMARY.md` does not exist yet; create it at the end with changes by audit category plus bug/human-input summaries.
+- [x] DOC-003 (low): `SUMMARY.md` does not exist yet; create it at the end with changes by audit category plus bug/human-input summaries.
 
 ## Error Handling & Logging
 
