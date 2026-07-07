@@ -1,4 +1,4 @@
-Checkpoint: 7/21 resolved or deferred. Completed DEP-001; verifying.
+Checkpoint: 8/21 resolved or deferred. Completed CFG-001; verifying.
 
 # Codebase Audit
 
@@ -56,7 +56,7 @@ Checkpoint: 7/21 resolved or deferred. Completed DEP-001; verifying.
 
 ## Config & Secrets
 
-- [ ] CFG-001 (med): `apps/web/.env.example` contains a copyable `BETTER_AUTH_SECRET` command string instead of a valid placeholder and uses a vague database URL placeholder.
+- [x] CFG-001 (med): `apps/web/.env.example` contains a copyable `BETTER_AUTH_SECRET` command string instead of a valid placeholder and uses a vague database URL placeholder.
 - [ ] CFG-002 (low): No CI config is present; deciding provider, env injection, and secret strategy is outside a mechanical cleanup pass.
 
 ## Formatting & Lint
