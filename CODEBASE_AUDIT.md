@@ -1,4 +1,4 @@
-Checkpoint: 14/21 resolved or deferred. Completed STR-002; verifying.
+Checkpoint: 16/21 resolved or deferred. Completed DOC-001 and DEP-003; verifying.
 
 # Codebase Audit
 
@@ -39,7 +39,7 @@ Checkpoint: 14/21 resolved or deferred. Completed STR-002; verifying.
 
 ## Documentation
 
-- [ ] DOC-001 (med): Root setup docs do not mention Corepack/project pnpm version enforcement or the env requirements needed for build/type checks from a fresh clone.
+- [x] DOC-001 (med): Root setup docs do not mention Corepack/project pnpm version enforcement or the env requirements needed for build/type checks from a fresh clone.
 - [ ] DOC-002 (med): `apps/web/AGENTS.md` contains generic stale verification commands (`bun run ...`) instead of the actual pnpm/Turbo commands in this repo.
 - [ ] DOC-003 (low): `SUMMARY.md` does not exist yet; create it at the end with changes by audit category plus bug/human-input summaries.
 
@@ -52,7 +52,7 @@ Checkpoint: 14/21 resolved or deferred. Completed STR-002; verifying.
 
 - [x] DEP-001 (med): Most external dependencies use caret/range specifiers even though the lockfile pins current resolutions; exact specifiers would make fresh installs less surprising.
 - [ ] DEP-002 (low): `corepack pnpm outdated --recursive` reports minor/major update backlog (Next, React, Better Auth, TypeScript, Turbo, Biome, Tailwind, Radix/shadcn/lucide). Version upgrades can change behavior and should be handled separately.
-- [ ] DEP-003 (med): Ambient pnpm mismatch can break commands: Codex PATH resolved pnpm 11.7.0 while the project declares and installed with pnpm 10.33.4.
+- [x] DEP-003 (med): Ambient pnpm mismatch can break commands: Codex PATH resolved pnpm 11.7.0 while the project declares and installed with pnpm 10.33.4.
 
 ## Config & Secrets
 

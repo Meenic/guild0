@@ -22,7 +22,7 @@ Guild0 is in early development and is not production-ready yet. The dashboard, a
 ## Stack
 
 - **Runtime**: Node.js 22+
-- **Package manager**: pnpm 10+
+- **Package manager**: pnpm 10.33.4 through Corepack
 - **Monorepo**: pnpm workspaces and Turborepo
 - **Web**: Next.js 16, React 19, Tailwind CSS v4
 - **Auth**: Better Auth with Discord OAuth
@@ -31,22 +31,25 @@ Guild0 is in early development and is not production-ready yet. The dashboard, a
 
 ## Setup
 
-Install dependencies from the repository root:
+Enable Corepack and install dependencies from the repository root:
 
 ```bash
-pnpm install
+corepack enable
+corepack pnpm install
 ```
+
+The repository declares `pnpm@10.33.4` in `package.json`. Prefer `corepack pnpm ...` for commands so an ambient global pnpm version does not run the workspace with different install semantics.
 
 Create the web environment file:
 
 ```bash
-cp apps/web/.env.example apps/web/.env
+cp apps/web/.env.example apps/web/.env.local
 ```
 
 If you are working on the bot workspace, create the bot environment file:
 
 ```bash
-cp apps/bot/.env.example apps/bot/.env
+cp apps/bot/.env.example apps/bot/.env.local
 ```
 
 Fill in the required Discord, Better Auth, and database values before running the apps.
@@ -64,13 +67,13 @@ Use the same local database URL as the app during local development, or a dedica
 Start all development tasks:
 
 ```bash
-pnpm dev
+corepack pnpm dev
 ```
 
 Start only the web dashboard:
 
 ```bash
-pnpm dev:web
+corepack pnpm dev:web
 ```
 
 The web app reads `.env*` files from `apps/web`. Drizzle Kit reads database tooling values from `packages/db/.env.local` or `packages/db/.env`.
@@ -80,13 +83,13 @@ The web app reads `.env*` files from `apps/web`. Drizzle Kit reads database tool
 Build the web dashboard from the repository root:
 
 ```bash
-pnpm build:web
+corepack pnpm build:web
 ```
 
 Start the built Next.js server:
 
 ```bash
-pnpm start:web
+corepack pnpm start:web
 ```
 
 In production, set secrets in the deployment platform instead of committing `.env` files. The web runtime needs `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_BOT_TOKEN`, `DATABASE_URL`, and `NEXT_PUBLIC_URL`.
@@ -94,7 +97,7 @@ In production, set secrets in the deployment platform instead of committing `.en
 Run database migrations as a separate release step:
 
 ```bash
-pnpm db:migrate
+corepack pnpm db:migrate
 ```
 
 ## Quality Checks
@@ -102,29 +105,37 @@ pnpm db:migrate
 Run type checks:
 
 ```bash
-pnpm check-types
+corepack pnpm check-types
 ```
 
 Run linting:
 
 ```bash
-pnpm lint
+corepack pnpm lint
 ```
 
-Format files:
+Check formatting without writing:
 
 ```bash
-pnpm format
+corepack pnpm format:check
 ```
+
+Format files in place:
+
+```bash
+corepack pnpm format
+```
+
+No test suite is currently defined in this repository.
 
 ## Database
 
 Database commands live in `packages/db`:
 
 ```bash
-pnpm db:generate
-pnpm db:migrate
-pnpm db:studio
+corepack pnpm db:generate
+corepack pnpm db:migrate
+corepack pnpm db:studio
 ```
 
 ## Environment Variables
