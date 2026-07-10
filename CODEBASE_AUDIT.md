@@ -1,5 +1,5 @@
 Round 1 checkpoint: 24/24 resolved or deferred. Cleanup pass complete.
-Round 2 checkpoint: 5/8 resolved or deferred. Working on FMT-201.
+Round 2 checkpoint: 6/8 resolved or deferred. Working on DOC-201.
 
 # Codebase Audit
 
@@ -116,4 +116,4 @@ No commits or source changes landed after the round-1 summary (`e784f74`) before
 ### Formatting & Lint
 
 - Evidence: inspected all 6 runnable workspace script sets and all 5 Biome configurations, then invoked Biome directly on every source area. The standard commands are non-mutating, but the UI config processes 8 files and explicitly ignores its entire component directory; a direct check of `button.tsx` confirms 0 files are processed.
-- [ ] FMT-201 (med): Include `packages/ui/src/components` in Biome lint/format checks and normalize the existing shared button to the repository format.
+- [x] FMT-201 (med): Include `packages/ui/src/components` in Biome lint/format checks and normalize the existing shared button to the repository format.
