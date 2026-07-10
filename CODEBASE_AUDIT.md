@@ -1,5 +1,5 @@
 Round 1 checkpoint: 24/24 resolved or deferred. Cleanup pass complete.
-Round 2 checkpoint: 6/8 resolved or deferred. Working on DOC-201.
+Round 2 checkpoint: 7/8 resolved or deferred. Working on CFG-201.
 
 # Codebase Audit
 
@@ -98,7 +98,7 @@ No commits or source changes landed after the round-1 summary (`e784f74`) before
 ### Documentation
 
 - Evidence: re-read the root README, both workspace READMEs, root `AGENTS.md`, and `apps/web/AGENTS.md` against current routes, scripts, and imports. Root guidance is current and root `AGENTS.md` needs no factual correction; the web README still describes removed or already-completed work.
-- [ ] DOC-201 (med): `apps/web/README.md` claims active Zod environment validation, omits `/guilds`, says the dashboard/session protection are future work, and bypasses the documented Corepack command convention.
+- [x] DOC-201 (med): `apps/web/README.md` claims active Zod environment validation, omits `/guilds`, says the dashboard/session protection are future work, and bypasses the documented Corepack command convention.
 
 ### Error Handling & Logging
 

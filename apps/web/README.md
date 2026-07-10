@@ -4,7 +4,7 @@ The Guild0 web app is the Discord dashboard for authentication, guild selection,
 
 ## Status
 
-The app is in early development. It has the initial Next.js App Router structure, Better Auth route handler, Discord login button, shared UI integration, and environment validation. Product dashboard routes are still being built.
+The app is in early development. It has the initial Next.js App Router structure, Better Auth route handler, Discord login, a protected guild list, and shared UI integration. Product dashboard routes are still being built.
 
 ## Stack
 
@@ -12,17 +12,10 @@ The app is in early development. It has the initial Next.js App Router structure
 - **UI**: React 19, Tailwind CSS v4, shared `@guild0/ui`
 - **Auth**: Better Auth with Discord OAuth
 - **Database access**: Shared `@guild0/db`
-- **Validation**: Zod
 
 ## Environment
 
-Create a local environment file from the example:
-
-```bash
-cp apps/web/.env.example apps/web/.env
-```
-
-For developer-specific values, prefer:
+Create a developer-specific local environment file from the example:
 
 ```bash
 cp apps/web/.env.example apps/web/.env.local
@@ -53,13 +46,13 @@ http://localhost:3000/api/auth/callback/discord
 Run from the repository root:
 
 ```bash
-pnpm dev:web
+corepack pnpm dev:web
 ```
 
 Run from this directory:
 
 ```bash
-pnpm dev
+corepack pnpm dev
 ```
 
 The app runs on port `3000`.
@@ -67,11 +60,12 @@ The app runs on port `3000`.
 ## Scripts
 
 ```bash
-pnpm build:web
-pnpm start:web
-pnpm --filter web check-types
-pnpm --filter web lint
-pnpm --filter web format
+corepack pnpm build:web
+corepack pnpm start:web
+corepack pnpm --filter web check-types
+corepack pnpm --filter web lint
+corepack pnpm --filter web format:check
+corepack pnpm --filter web format
 ```
 
 ## Deployment
@@ -84,7 +78,7 @@ Set environment variables in the hosting provider for each environment instead o
 | Staging | Staging dashboard URL |
 | Production | Production dashboard URL |
 
-Run `pnpm build:web` during deployment and `pnpm start:web` only for a Node server deployment. Platforms with native Next.js support may run their own optimized start command.
+Run `corepack pnpm build:web` during deployment and `corepack pnpm start:web` only for a Node server deployment. Platforms with native Next.js support may run their own optimized start command.
 
 ## Important Routes
 
@@ -92,12 +86,13 @@ Run `pnpm build:web` during deployment and `pnpm start:web` only for a Node serv
 | --- | --- |
 | `/` | Landing page |
 | `/login` | Discord sign-in page |
+| `/guilds` | Protected guild selection page |
 | `/api/auth/[...all]` | Better Auth API handler |
 
 ## Next Steps
 
-- Add the post-login dashboard route.
-- Protect dashboard routes with server-side session checks.
+- Add guild detail and settings routes.
+- Add guild-specific authorization checks before exposing management data.
 - Add guild authorization checks before exposing guild data.
 - Add error and not-found boundaries.
 - Add tests for auth, redirects, and protected routes.
