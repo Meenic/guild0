@@ -26,9 +26,6 @@ importers:
       '@guild0/db':
         specifier: 'workspace:'
         version: link:../../packages/db
-      '@guild0/types':
-        specifier: 'workspace:'
-        version: link:../../packages/types
       '@guild0/ui':
         specifier: 'workspace:'
         version: link:../../packages/ui
