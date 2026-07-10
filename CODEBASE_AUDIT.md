@@ -1,5 +1,5 @@
 Round 1 checkpoint: 24/24 resolved or deferred. Cleanup pass complete.
-Round 2 checkpoint: 7/8 resolved or deferred. Working on CFG-201.
+Round 2 checkpoint: 8/8 resolved or deferred. Cleanup pass complete.
 
 # Codebase Audit
 
@@ -111,7 +111,7 @@ No commits or source changes landed after the round-1 summary (`e784f74`) before
 ### Config & Secrets
 
 - Evidence: read all 3 tracked `.env.example` files, both gitignore files, root/Turbo/package-manager configuration, and searched for committed credential patterns. Only documented placeholders are tracked. No `.github`, CircleCI, GitLab, Azure, Jenkins, Buildkite, TeamCity, or Travis config exists, while `origin` is GitHub; there is no evidence of a deliberately different CI provider.
-- [ ] CFG-201 (med): Add a pull-request GitHub Actions workflow that installs the pinned pnpm toolchain and runs the requested `bun run check` aggregate with safe build-time placeholders.
+- [x] CFG-201 (med): Add a pull-request GitHub Actions workflow that installs the pinned pnpm toolchain and runs the requested `bun run check` aggregate with safe build-time placeholders. Official `actions/checkout` and `actions/setup-node` actions provide repository/Node setup; the verified `oven-sh/setup-bun` action is required because CI invokes the aggregate through Bun. No package dependency was added.
 
 ### Formatting & Lint
 

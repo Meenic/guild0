@@ -102,6 +102,14 @@ corepack pnpm db:migrate
 
 ## Quality Checks
 
+Run the same aggregate used by pull-request CI:
+
+```bash
+bun run check
+```
+
+Bun invokes the root script only; dependency installation and all workspace tasks still use the repository's pinned Corepack pnpm version.
+
 Run type checks:
 
 ```bash
