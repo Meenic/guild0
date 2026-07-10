@@ -1,5 +1,5 @@
 Round 1 checkpoint: 24/24 resolved or deferred. Cleanup pass complete.
-Round 2 checkpoint: 2/8 resolved or deferred. Working on DED-203.
+Round 2 checkpoint: 3/8 resolved or deferred. Working on DED-204.
 
 # Codebase Audit
 
@@ -88,7 +88,7 @@ No commits or source changes landed after the round-1 summary (`e784f74`) before
 - Evidence: traced imports/exports across all 31 TypeScript/TSX modules and mapped every direct package dependency to source, CSS, or tool configuration. This found three unreferenced artifacts and one duplicated database-derived union; no other currently consumed helper or component is orphaned.
 - [x] DED-201 (med): `apps/web/src/env.ts` is never imported, so its schema never validates the application environment; it is also the web workspace's only use of Zod.
 - [x] DED-202 (low): `apps/web` still declares `@guild0/types` after DED-001 removed the last import. Keep the planned shared package, but remove this unused consumer dependency.
-- [ ] DED-203 (low): `packages/ui/tsconfig.lint.json` has no script, config extension, or repository reference and duplicates the active `tsconfig.json` scope.
+- [x] DED-203 (low): `packages/ui/tsconfig.lint.json` has no script, config extension, or repository reference and duplicates the active `tsconfig.json` scope.
 - [ ] DED-204 (low): `guild-card.tsx` repeats the database `dashboard_role` values in a local `DashboardRole` union even though the component already consumes database schema types.
 
 ### Tests
