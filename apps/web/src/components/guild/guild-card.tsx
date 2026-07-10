@@ -1,8 +1,8 @@
-import type { Guild } from "@guild0/db/schema";
+import type { Guild, GuildMember } from "@guild0/db/schema";
 import { cn } from "@guild0/ui/lib/utils";
 import Image from "next/image";
 
-type DashboardRole = "OWNER" | "ADMIN" | "MODERATOR" | "VIEWER";
+type DashboardRole = GuildMember["role"];
 
 interface GuildCardProps {
   guild: Guild;
