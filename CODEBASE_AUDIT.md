@@ -1,4 +1,5 @@
-Checkpoint: 24/24 resolved or deferred. Cleanup pass complete.
+Round 1 checkpoint: 24/24 resolved or deferred. Cleanup pass complete.
+Round 2 checkpoint: 0/8 resolved or deferred. Audit complete; working on DED-201.
 
 # Codebase Audit
 
@@ -66,3 +67,53 @@ Checkpoint: 24/24 resolved or deferred. Cleanup pass complete.
 - ERR-002 (low): Deferred - replacing raw auth logs needs a logging destination/policy.
 - DEP-002 (low): Deferred - version upgrades can change behavior and should be handled as an upgrade pass.
 - CFG-002 (low): Deferred - adding CI requires a provider and secret/env strategy decision.
+
+## Round 2
+
+Round 1 recount: 18 checked items plus 6 deferred items equals 24 total, so the previous `24/24` checkpoint is accurate. The empty `Tests` heading is a presentation artifact from moving TST-001 into `Deferred`, not a missing twenty-fifth item.
+
+No commits or source changes landed after the round-1 summary (`e784f74`) before this audit began. The findings below are gaps missed by round 1, not regressions from newer application work.
+
+### Structure & Organization
+
+- Evidence: read all 31 tracked TypeScript/TSX source modules and ranked the hand-written files by line count. The largest are the 96-line generated-style auth schema, 65-line shared button, and 64-line Better Auth configuration; each is cohesive, and the web route/page modules already separate session access, data access, URL construction, and presentation. No Round 2 structural split is justified.
+
+### Naming & Consistency
+
+- Evidence: checked all 7 package manifests, all 3 page headings, and root metadata/product copy. Package naming remains the deferred NAM-002 decision; one remaining visible heading still conflicts with the established `Guild0` spelling.
+- [ ] NAM-201 (low): `apps/web/src/app/(auth)/login/page.tsx` still renders lowercase `guild0` while metadata, README files, and the landing page use `Guild0`.
+
+### Duplication & Dead Code
+
+- Evidence: traced imports/exports across all 31 TypeScript/TSX modules and mapped every direct package dependency to source, CSS, or tool configuration. This found three unreferenced artifacts and one duplicated database-derived union; no other currently consumed helper or component is orphaned.
+- [ ] DED-201 (med): `apps/web/src/env.ts` is never imported, so its schema never validates the application environment; it is also the web workspace's only use of Zod.
+- [ ] DED-202 (low): `apps/web` still declares `@guild0/types` after DED-001 removed the last import. Keep the planned shared package, but remove this unused consumer dependency.
+- [ ] DED-203 (low): `packages/ui/tsconfig.lint.json` has no script, config extension, or repository reference and duplicates the active `tsconfig.json` scope.
+- [ ] DED-204 (low): `guild-card.tsx` repeats the database `dashboard_role` values in a local `DashboardRole` union even though the component already consumes database schema types.
+
+### Tests
+
+- Evidence: searched all 87 tracked files, all 7 package manifests, and Turbo configuration for test scripts, runner configuration, `*.test.*`, `*.spec.*`, and test API imports; there are 0 test files and no test command. The non-pure seams are the single Better Auth route handler, 2 session helpers, and 1 database query helper. Covering those needs the DB/auth harness explicitly excluded from Round 2, so TST-001 remains deferred and no test item is opened here.
+
+### Documentation
+
+- Evidence: re-read the root README, both workspace READMEs, root `AGENTS.md`, and `apps/web/AGENTS.md` against current routes, scripts, and imports. Root guidance is current and root `AGENTS.md` needs no factual correction; the web README still describes removed or already-completed work.
+- [ ] DOC-201 (med): `apps/web/README.md` claims active Zod environment validation, omits `/guilds`, says the dashboard/session protection are future work, and bypasses the documented Corepack command convention.
+
+### Error Handling & Logging
+
+- Evidence: read the only route handler, both session helpers, the sole database query helper, and the auth/db initialization paths. The handler delegates entirely to Better Auth, the session guard redirects explicitly, and both package initializers throw package-scoped setup errors. The only raw log is the already-deferred ERR-002 user-create notice; no new blocking item was found.
+
+### Dependencies
+
+- Evidence: checked every dependency in the 6 runnable workspace manifests against TypeScript imports, CSS imports, PostCSS/Next configuration, and CLI ownership. DED-201 and DED-202 account for the two newly confirmed removable declarations; remaining apparently indirect entries support React/shadcn/Tailwind tooling. Major upgrades remain explicitly out of scope under DEP-002.
+
+### Config & Secrets
+
+- Evidence: read all 3 tracked `.env.example` files, both gitignore files, root/Turbo/package-manager configuration, and searched for committed credential patterns. Only documented placeholders are tracked. No `.github`, CircleCI, GitLab, Azure, Jenkins, Buildkite, TeamCity, or Travis config exists, while `origin` is GitHub; there is no evidence of a deliberately different CI provider.
+- [ ] CFG-201 (med): Add a pull-request GitHub Actions workflow that installs the pinned pnpm toolchain and runs the requested `bun run check` aggregate with safe build-time placeholders.
+
+### Formatting & Lint
+
+- Evidence: inspected all 6 runnable workspace script sets and all 5 Biome configurations, then invoked Biome directly on every source area. The standard commands are non-mutating, but the UI config processes 8 files and explicitly ignores its entire component directory; a direct check of `button.tsx` confirms 0 files are processed.
+- [ ] FMT-201 (med): Include `packages/ui/src/components` in Biome lint/format checks and normalize the existing shared button to the repository format.
