@@ -1,5 +1,5 @@
 Round 1 checkpoint: 24/24 resolved or deferred. Cleanup pass complete.
-Round 2 checkpoint: 4/8 resolved or deferred. Working on NAM-201.
+Round 2 checkpoint: 5/8 resolved or deferred. Working on FMT-201.
 
 # Codebase Audit
 
@@ -81,7 +81,7 @@ No commits or source changes landed after the round-1 summary (`e784f74`) before
 ### Naming & Consistency
 
 - Evidence: checked all 7 package manifests, all 3 page headings, and root metadata/product copy. Package naming remains the deferred NAM-002 decision; one remaining visible heading still conflicts with the established `Guild0` spelling.
-- [ ] NAM-201 (low): `apps/web/src/app/(auth)/login/page.tsx` still renders lowercase `guild0` while metadata, README files, and the landing page use `Guild0`.
+- [x] NAM-201 (low): `apps/web/src/app/(auth)/login/page.tsx` still renders lowercase `guild0` while metadata, README files, and the landing page use `Guild0`.
 
 ### Duplication & Dead Code
 
