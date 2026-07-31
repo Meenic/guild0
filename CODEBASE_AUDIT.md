@@ -1,7 +1,16 @@
+# Codebase Audit
+
+> Historical audit record. The round findings below describe the repository at the time each round was performed; they are preserved for traceability. For the current verified baseline, use [PROJECT_STATE.md](PROJECT_STATE.md).
+
+## Current status note (verified 2026-07-31)
+
+- The tracked pull-request workflow is now `.github/workflows/check.yml`; earlier references to the absence of CI are historical baseline statements.
+- No test script, runner configuration, or test files are tracked.
+- BUG-001 remains open; BUG-002 is resolved.
+- Open human decisions are the planned validations package, app package naming, logging policy, testing strategy, and dependency-upgrade cadence. The CI-provider decision is resolved.
+
 Round 1 checkpoint: 24/24 resolved or deferred. Cleanup pass complete.
 Round 2 checkpoint: 8/8 resolved or deferred. Cleanup pass complete.
-
-# Codebase Audit
 
 ## Verification Commands Detected
 
@@ -12,7 +21,7 @@ Round 2 checkpoint: 8/8 resolved or deferred. Cleanup pass complete.
 - Type-check baseline: `corepack pnpm check-types` - passes when pnpm 10 is first on `PATH`.
 - Build baseline: `corepack pnpm build` - passes when web env variables are supplied by local `.env.local` or exported in the shell.
 - Test suite: no test script, test runner config, or test files detected.
-- CI config: no `.github` or other CI workflow config detected.
+- CI config: the current tracked repository has `.github/workflows/check.yml`. The absence statement in the original round evidence is historical; Round 2 records the workflow addition below.
 
 ## Structure & Organization
 

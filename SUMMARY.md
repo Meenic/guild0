@@ -1,5 +1,7 @@
 # Cleanup Summary
 
+> Historical record. This file summarizes prior cleanup rounds, including statements that were true at the time of those rounds. For the current repository baseline, use [PROJECT_STATE.md](PROJECT_STATE.md). Historical entries are retained rather than rewritten.
+
 ## Structure & Organization
 
 - Added root `AGENTS.md` with workspace responsibilities, command conventions, and code placement guidance.
@@ -42,7 +44,7 @@
 ## Config & Secrets
 
 - Made `apps/web/.env.example` placeholders more concrete and valid-length for local setup.
-- Deferred CI config until provider and env/secret strategy are decided.
+- Deferred CI config until provider and env/secret strategy are decided. This was resolved in the subsequent Round 2 section.
 
 ## Formatting & Lint
 

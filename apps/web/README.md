@@ -25,15 +25,15 @@ Required values:
 
 | Variable | Purpose |
 | --- | --- |
-| `BETTER_AUTH_SECRET` | Better Auth secret used for signing and encryption-related auth operations |
-| `BETTER_AUTH_URL` | Base URL of the web app |
+| `BETTER_AUTH_SECRET` | Better Auth secret setting; its consumption is not directly visible in local source |
+| `BETTER_AUTH_URL` | Better Auth base-URL setting; its consumption is not directly visible in local source |
 | `DISCORD_CLIENT_ID` | Discord OAuth application client ID |
 | `DISCORD_CLIENT_SECRET` | Discord OAuth application client secret |
-| `DISCORD_BOT_TOKEN` | Bot token used for Discord bot API requests |
+| `DISCORD_BOT_TOKEN` | Present in the tracked example, but not read by current web source; reserve for a future server-side bot/API integration |
 | `DATABASE_URL` | PostgreSQL/Neon connection string |
-| `NEXT_PUBLIC_URL` | Public app URL |
+| `NEXT_PUBLIC_URL` | Declared public app URL; not referenced by tracked source |
 
-`NEXT_PUBLIC_URL` is bundled into browser code by Next.js at build time. Keep secrets unprefixed and server-only.
+`NEXT_PUBLIC_URL` would be bundled into browser code when referenced by client code; no tracked source reference exists. Keep secrets unprefixed and server-only. The tracked source directly reads `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, and `DATABASE_URL`. Do not add a bot token to a web deployment unless a future server-side integration actually requires it.
 
 For local Discord OAuth development, configure the Discord Developer Portal redirect URL to:
 
@@ -93,6 +93,5 @@ Run `corepack pnpm build:web` during deployment and `corepack pnpm start:web` on
 
 - Add guild detail and settings routes.
 - Add guild-specific authorization checks before exposing management data.
-- Add guild authorization checks before exposing guild data.
 - Add error and not-found boundaries.
 - Add tests for auth, redirects, and protected routes.

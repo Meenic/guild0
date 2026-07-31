@@ -1,10 +1,10 @@
 # Guild0
 
-Guild0 is a monorepo for a Discord bot and a web dashboard for managing Discord server tooling.
+Guild0 is an early-stage monorepo for a Discord dashboard and a planned Discord bot. The current implementation is a small Next.js application with Discord sign-in and a session-protected list of guild memberships already stored in the database; it is not production-ready.
 
 ## Project Status
 
-Guild0 is in early development and is not production-ready yet. The dashboard, authentication, shared UI, and database packages exist, while the bot workspace is still a placeholder.
+The dashboard, authentication, shared UI, database schema, and one initial migration exist. The bot workspace is planning-only: it has no `package.json`, runtime, or synchronization implementation. See [PROJECT_STATE.md](PROJECT_STATE.md) for the verified current baseline, open risks, and next planning task.
 
 ## Workspaces
 
@@ -52,7 +52,7 @@ If you are working on the bot workspace, create the bot environment file:
 cp apps/bot/.env.example apps/bot/.env.local
 ```
 
-Fill in the required Discord, Better Auth, and database values before running the apps.
+For the implemented web app, provide `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, and `DATABASE_URL`; the tracked local source reads these values directly. The example also includes Better Auth URL/secret settings, but their consumption is not directly visible in local source. Do not treat `DISCORD_BOT_TOKEN` as a current web-runtime requirement: it appears in the web example and Turbo inputs, but no tracked web source reads it.
 
 Create the database tooling environment file when running Drizzle commands:
 
@@ -64,7 +64,7 @@ Use the same local database URL as the app during local development, or a dedica
 
 ## Development
 
-Start all development tasks:
+Run all currently defined development tasks (at present, the web app):
 
 ```bash
 corepack pnpm dev
@@ -92,7 +92,7 @@ Start the built Next.js server:
 corepack pnpm start:web
 ```
 
-In production, set secrets in the deployment platform instead of committing `.env` files. The web runtime needs `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_BOT_TOKEN`, `DATABASE_URL`, and `NEXT_PUBLIC_URL`.
+In production, set secrets in the deployment platform instead of committing `.env` files. The tracked source directly reads `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, and `DATABASE_URL`. `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, and `NEXT_PUBLIC_URL` are included in the example and Turbo inputs, but their consumption is not directly visible in local source. `DISCORD_BOT_TOKEN` is not currently read by web source.
 
 Run database migrations as a separate release step:
 
@@ -102,13 +102,13 @@ corepack pnpm db:migrate
 
 ## Quality Checks
 
-Run the same aggregate used by pull-request CI:
+Run the repository's aggregate check:
 
 ```bash
-bun run check
+corepack pnpm check
 ```
 
-Bun invokes the root script only; dependency installation and all workspace tasks still use the repository's pinned Corepack pnpm version.
+Pull-request CI invokes the same root script through `bun run check` after installing the pinned pnpm toolchain. Local development should use `corepack pnpm`.
 
 Run type checks:
 
@@ -161,12 +161,12 @@ Keep real `.env*` files out of git. Application secrets should live with the app
 | Variable | Owner | Sharing guidance |
 | --- | --- | --- |
 | `DATABASE_URL` | Web, bot, DB tooling | Shared service, but prefer separate credentials per app/environment when possible |
-| `DISCORD_BOT_TOKEN` | Bot/server workflows | Server-only; expose to web only if server routes need direct bot API calls |
+| `DISCORD_BOT_TOKEN` | Planned bot runtime | Server-only; it is not read by current web source despite appearing in the web example and Turbo task inputs |
 | `DISCORD_CLIENT_ID` | Web auth | May be public-ish metadata, but keep in server env unless needed client-side |
 | `DISCORD_CLIENT_SECRET` | Web auth | Web server only |
-| `BETTER_AUTH_SECRET` | Web auth | Web server only; high entropy and at least 32 characters |
-| `BETTER_AUTH_URL` | Web auth | Per environment base URL |
-| `NEXT_PUBLIC_URL` | Web browser/server | Public and build-time inlined by Next.js |
+| `BETTER_AUTH_SECRET` | Auth integration (consumption not directly visible) | Treat as server-only and high entropy; the tracked example requires at least 32 characters |
+| `BETTER_AUTH_URL` | Auth integration (consumption not directly visible) | Per-environment base URL |
+| `NEXT_PUBLIC_URL` | Declared public app setting (not referenced by tracked source) | A `NEXT_PUBLIC_` value is public when referenced by client code; no tracked source reference exists |
 
 ### Environment tiers
 

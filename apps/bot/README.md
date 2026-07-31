@@ -29,7 +29,7 @@ The bot is not implemented yet. This workspace currently contains planning docum
 Create a local bot environment file from the example:
 
 ```bash
-cp apps/bot/.env.example apps/bot/.env
+cp apps/bot/.env.example apps/bot/.env.local
 ```
 
 Required values:
@@ -41,11 +41,13 @@ Required values:
 
 ## Future Development
 
-Once the bot has its own `package.json` and scripts, it should be runnable from the repository root with:
+Once the bot has its own `package.json` and scripts, it may be runnable from the repository root with a command such as:
 
 ```bash
-pnpm --filter bot dev
+corepack pnpm --filter bot dev
 ```
+
+This command is illustrative only; it is not available in the current repository.
 
 Production bot deployment should be separate from the web deployment. The bot runtime should receive only bot-owned secrets such as `DISCORD_BOT_TOKEN` and its own `DATABASE_URL` credential for the target environment.
 

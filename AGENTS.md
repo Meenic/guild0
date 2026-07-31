@@ -26,7 +26,7 @@ corepack pnpm check-types
 corepack pnpm build
 ```
 
-On this Windows Codex machine, prepend `C:\nvm4w\nodejs` to `PATH` if `pnpm --version` resolves to the ambient Codex pnpm instead of `10.33.4`.
+On this Windows Codex machine, prepend `C:\nvm4w\nodejs` to `PATH` if `pnpm --version` resolves to the ambient Codex pnpm instead of `10.33.4`. Also verify nested Turbo task execution: as of 2026-07-31, `corepack pnpm check` can fail because the web task reports pnpm `11.1.1` even when the root Corepack command reports `10.33.4`; record the failure rather than changing project tooling during unrelated work.
 
 ## Placement
 
