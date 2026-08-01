@@ -44,7 +44,7 @@ Required values:
 Once the bot has its own `package.json` and scripts, it may be runnable from the repository root with a command such as:
 
 ```bash
-corepack pnpm --filter bot dev
+pnpm --filter bot dev
 ```
 
 This command is illustrative only; it is not available in the current repository.

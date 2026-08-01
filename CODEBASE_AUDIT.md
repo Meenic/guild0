@@ -2,12 +2,15 @@
 
 > Historical audit record. The round findings below describe the repository at the time each round was performed; they are preserved for traceability. For the current verified baseline, use [PROJECT_STATE.md](PROJECT_STATE.md).
 
-## Current status note (verified 2026-07-31)
+## Current status note
 
+- Original repository baseline verified on 2026-07-31.
+- pnpm tooling status updated on 2026-08-01 after the pnpm 11.1.1 upgrade.
 - The tracked pull-request workflow is now `.github/workflows/check.yml`; earlier references to the absence of CI are historical baseline statements.
 - No test script, runner configuration, or test files are tracked.
 - BUG-001 remains open; BUG-002 is resolved.
 - Open human decisions are the planned validations package, app package naming, logging policy, testing strategy, and dependency-upgrade cadence. The CI-provider decision is resolved.
+- The pnpm 10/11 root-versus-Turbo-child mismatch recorded below is historical; it was resolved by the later pnpm 11.1.1 tooling upgrade.
 
 Round 1 checkpoint: 24/24 resolved or deferred. Cleanup pass complete.
 Round 2 checkpoint: 8/8 resolved or deferred. Cleanup pass complete.

@@ -15,18 +15,18 @@ Guild0 is a pnpm/Turbo monorepo for a Discord dashboard and planned bot.
 
 ## Commands
 
-Use Node 22+ and Corepack pnpm `10.33.4`.
+Use Node 22+ and the pnpm version pinned in the root `package.json`.
 
 ```sh
-corepack pnpm install
-corepack pnpm dev:web
-corepack pnpm format:check
-corepack pnpm lint
-corepack pnpm check-types
-corepack pnpm build
+pnpm install
+pnpm dev:web
+pnpm format:check
+pnpm lint
+pnpm check-types
+pnpm build
 ```
 
-On this Windows Codex machine, prepend `C:\nvm4w\nodejs` to `PATH` if `pnpm --version` resolves to the ambient Codex pnpm instead of `10.33.4`. Also verify nested Turbo task execution: as of 2026-07-31, `corepack pnpm check` can fail because the web task reports pnpm `11.1.1` even when the root Corepack command reports `10.33.4`; record the failure rather than changing project tooling during unrelated work.
+Root commands and Turbo child tasks must resolve the same version. If they differ, report the environment mismatch rather than changing project tooling during unrelated work. Corepack may be used once to activate the pinned version when pnpm is not already available.
 
 ## Placement
 

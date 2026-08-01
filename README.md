@@ -22,7 +22,7 @@ The dashboard, authentication, shared UI, database schema, and one initial migra
 ## Stack
 
 - **Runtime**: Node.js 22+
-- **Package manager**: pnpm 10.33.4 through Corepack
+- **Package manager**: pnpm 11.1.1 (pinned in `package.json`)
 - **Monorepo**: pnpm workspaces and Turborepo
 - **Web**: Next.js 16, React 19, Tailwind CSS v4
 - **Auth**: Better Auth with Discord OAuth
@@ -31,14 +31,13 @@ The dashboard, authentication, shared UI, database schema, and one initial migra
 
 ## Setup
 
-Enable Corepack and install dependencies from the repository root:
+Install dependencies from the repository root:
 
 ```bash
-corepack enable
-corepack pnpm install
+pnpm install
 ```
 
-The repository declares `pnpm@10.33.4` in `package.json`. Prefer `corepack pnpm ...` for commands so an ambient global pnpm version does not run the workspace with different install semantics.
+The repository declares `pnpm@11.1.1` in `package.json`. If pnpm is not already available, use Corepack once to activate the pinned version (`corepack enable` followed by `corepack prepare pnpm@11.1.1 --activate`); afterward, use plain `pnpm` commands. Root commands and Turbo child tasks must resolve the same version.
 
 Create the web environment file:
 
@@ -67,13 +66,13 @@ Use the same local database URL as the app during local development, or a dedica
 Run all currently defined development tasks (at present, the web app):
 
 ```bash
-corepack pnpm dev
+pnpm dev
 ```
 
 Start only the web dashboard:
 
 ```bash
-corepack pnpm dev:web
+pnpm dev:web
 ```
 
 The web app reads `.env*` files from `apps/web`. Drizzle Kit reads database tooling values from `packages/db/.env.local` or `packages/db/.env`.
@@ -83,13 +82,13 @@ The web app reads `.env*` files from `apps/web`. Drizzle Kit reads database tool
 Build the web dashboard from the repository root:
 
 ```bash
-corepack pnpm build:web
+pnpm build:web
 ```
 
 Start the built Next.js server:
 
 ```bash
-corepack pnpm start:web
+pnpm start:web
 ```
 
 In production, set secrets in the deployment platform instead of committing `.env` files. The tracked source directly reads `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, and `DATABASE_URL`. `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, and `NEXT_PUBLIC_URL` are included in the example and Turbo inputs, but their consumption is not directly visible in local source. `DISCORD_BOT_TOKEN` is not currently read by web source.
@@ -97,7 +96,7 @@ In production, set secrets in the deployment platform instead of committing `.en
 Run database migrations as a separate release step:
 
 ```bash
-corepack pnpm db:migrate
+pnpm db:migrate
 ```
 
 ## Quality Checks
@@ -105,33 +104,33 @@ corepack pnpm db:migrate
 Run the repository's aggregate check:
 
 ```bash
-corepack pnpm check
+pnpm check
 ```
 
-Pull-request CI invokes the same root script through `bun run check` after installing the pinned pnpm toolchain. Local development should use `corepack pnpm`.
+Pull-request CI installs the pinned pnpm toolchain and invokes the same root `pnpm check` script.
 
 Run type checks:
 
 ```bash
-corepack pnpm check-types
+pnpm check-types
 ```
 
 Run linting:
 
 ```bash
-corepack pnpm lint
+pnpm lint
 ```
 
 Check formatting without writing:
 
 ```bash
-corepack pnpm format:check
+pnpm format:check
 ```
 
 Format files in place:
 
 ```bash
-corepack pnpm format
+pnpm format
 ```
 
 No test suite is currently defined in this repository.
@@ -141,9 +140,9 @@ No test suite is currently defined in this repository.
 Database commands live in `packages/db`:
 
 ```bash
-corepack pnpm db:generate
-corepack pnpm db:migrate
-corepack pnpm db:studio
+pnpm db:generate
+pnpm db:migrate
+pnpm db:studio
 ```
 
 ## Environment Variables

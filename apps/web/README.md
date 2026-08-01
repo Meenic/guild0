@@ -46,13 +46,13 @@ http://localhost:3000/api/auth/callback/discord
 Run from the repository root:
 
 ```bash
-corepack pnpm dev:web
+pnpm dev:web
 ```
 
 Run from this directory:
 
 ```bash
-corepack pnpm dev
+pnpm dev
 ```
 
 The app runs on port `3000`.
@@ -60,12 +60,12 @@ The app runs on port `3000`.
 ## Scripts
 
 ```bash
-corepack pnpm build:web
-corepack pnpm start:web
-corepack pnpm --filter web check-types
-corepack pnpm --filter web lint
-corepack pnpm --filter web format:check
-corepack pnpm --filter web format
+pnpm build:web
+pnpm start:web
+pnpm --filter web check-types
+pnpm --filter web lint
+pnpm --filter web format:check
+pnpm --filter web format
 ```
 
 ## Deployment
@@ -78,7 +78,7 @@ Set environment variables in the hosting provider for each environment instead o
 | Staging | Staging dashboard URL |
 | Production | Production dashboard URL |
 
-Run `corepack pnpm build:web` during deployment and `corepack pnpm start:web` only for a Node server deployment. Platforms with native Next.js support may run their own optimized start command.
+Run `pnpm build:web` during deployment and `pnpm start:web` only for a Node server deployment. Platforms with native Next.js support may run their own optimized start command.
 
 ## Important Routes
 
