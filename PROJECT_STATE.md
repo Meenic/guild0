@@ -42,6 +42,8 @@ Use `pnpm db:generate`, `pnpm db:migrate`, `pnpm db:push`, or `pnpm db:studio` o
 
 ## 6. Development and verification
 
+**Current status note (2026-08-07):** a focused Vitest harness is now implemented in `apps/web`, and fixing BUG-001 is the recommended next task now that its two failure modes have characterization coverage.
+
 Use Node.js 22+ and pnpm 11.1.1 (`packageManager` is pinned). Use plain `pnpm` commands after the pinned version is available; Corepack is an optional one-time activation mechanism.
 
 ```sh
@@ -51,10 +53,11 @@ pnpm format:check
 pnpm lint
 pnpm check-types
 pnpm build
+pnpm test
 pnpm check
 ```
 
-`dev` runs all currently defined development tasks, which is presently the web app. `build:web` and `start:web` target only the web app. The root `check` command aggregates format checking, linting, type checking, and build; it does not run tests. No test script, test runner configuration, or test files are tracked.
+`dev` runs all currently defined development tasks, which is presently the web app. `build:web` and `start:web` target only the web app. Vitest is configured in `apps/web` only; `packages/auth` and `packages/db` were evaluated but intentionally have no test files or Vitest setup because all three currently tested seams live in the web app. The three test files are `apps/web/src/lib/auth/session.test.ts`, `apps/web/src/lib/data/guild-data.test.ts`, and `apps/web/src/components/auth/login-button.test.tsx`. A root/Turbo `test` task is tracked, and the root `check` command aggregates format checking, linting, type checking, build, and tests.
 
 **Package-manager status:** the previous nested Turbo mismatch between root pnpm 10.33.4 and child pnpm 11.1.1 is resolved: both root and Turbo child tasks now resolve pnpm 11.1.1. The prior mismatch remains documented as historical information in `CODEBASE_AUDIT.md`.
 
@@ -70,8 +73,7 @@ The documented web release sequence is build (`pnpm build:web`), separate migrat
 
 ## 8. Known bugs and risks
 
-- **BUG-001:** if the Better Auth client sign-in call rejects, the login button stays disabled because it never clears its loading state or reports an error.
-- There is no test suite, so the implemented session redirect, Better Auth boundary, and data query have no automated regression coverage.
+- **BUG-001:** if Discord sign-in fails, the login button stays disabled because it never clears its loading state or reports an error. Two characterization tests in `apps/web/src/components/auth/login-button.test.tsx` intentionally pass while proving the current bug exists rather than fixing it: one covers a network-level fetch failure that rejects and causes an unhandled promise rejection, and one covers a normal server-side auth error that resolves as `{ data: null, error: { ... } }` and is silently ignored. Better Auth's client rejects only for the network-level failure; bad OAuth responses and provider errors take the resolved-error-object path, which is arguably the more common real-world failure mode.
 - The tracked initial migration creates `account.updated_at` as non-null without a database default, while the current Drizzle schema declares `defaultNow()`. This schema/migration drift is untested and can make a fresh database differ from the declared model.
 - Package-manager tooling is pinned to pnpm 11.1.1; any future root/child version divergence should be treated as an environment mismatch.
 - Role values are stored and rendered but are not enforced as permissions; future management routes need server-side authorization at each data/mutation boundary.
@@ -83,7 +85,7 @@ The documented web release sequence is build (`pnpm build:web`), separate migrat
 - Whether to retain the unconsumed `@guild0/validations` public API until planned settings/member-role work begins.
 - Whether to rename app workspaces to scoped packages before a bot package exists.
 - Logging and observability policy/destination.
-- Test framework and initial coverage scope.
+- **Resolved (NHI-005):** Vitest is the selected test framework and is scoped to `apps/web` only.
 - Dependency-upgrade cadence.
 
 The CI-provider choice is resolved for the current repository: pull-request GitHub Actions is tracked. Revisit CI secrets only when it needs real external-service coverage.
@@ -94,7 +96,7 @@ Foundational monorepo configuration, shared packages, database modeling/migratio
 
 ## 11. Recommended next task
 
-Add a focused test harness and tests for `requireSession()`, the guild-list data boundary, and the login failure state. This comes next because these are the only implemented product seams and BUG-001 cannot be safely fixed and protected from regression without component coverage. Keep guild management features, bot implementation, migrations, and dependency upgrades out of scope for that task.
+Fix BUG-001 now that regression coverage exists for both failure modes: the unhandled rejection caused by a network-level fetch failure and the resolved error object returned for a normal server-side auth failure. Update the characterization tests to assert the corrected recovery and error-reporting behavior while keeping guild management features, bot implementation, migrations, and dependency upgrades out of scope.
 
 ## 12. Important files for future review
 

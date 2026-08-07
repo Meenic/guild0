@@ -1,14 +1,14 @@
 # Needs Human Input
 
-## Current status (verified 2026-07-31)
+## Current status (verified 2026-08-07)
 
-Open decisions are NHI-001 and NHI-003 through NHI-006. NHI-002 is resolved historical context and is retained below.
+Open decisions are NHI-001, NHI-003, NHI-004, and NHI-006. NHI-002 and NHI-005 are resolved historical context and are retained below.
 
 - NHI-001: Decide whether `packages/validations` should stay as a planned shared API or be removed until real settings/member-role flows consume it. Recommendation: keep it only if those flows are imminent; otherwise remove it in a follow-up that can account for public package API churn.
 - NHI-002 (resolved): Decide CI provider and secret strategy before adding workflows. This was resolved in Round 2 by adding the tracked pull-request GitHub Actions workflow with safe build placeholders; revisit its secret strategy when CI adds external-service or integration coverage.
 - NHI-003: Decide whether app workspaces should be renamed to scoped packages such as `@guild0/web` before the bot package exists. Recommendation: defer until the bot workspace gets a real `package.json`.
 - NHI-004: Decide logging policy and destination before replacing raw server logs. Recommendation: keep simple server logs for now, then add a small logger wrapper when an observability target exists.
-- NHI-005: Decide test framework and first coverage targets. Recommendation: add focused tests around env validation, auth/session boundaries, and data access once a runner is selected.
+- NHI-005 (resolved): Vitest was selected and implemented, scoped to `apps/web` only. `packages/auth` and `packages/db` have no Vitest setup because neither package owns a currently tested seam.
 - NHI-006: Decide dependency upgrade cadence. Recommendation: run a separate upgrade pass for Next, React, Better Auth, TypeScript, Turbo, Biome, Tailwind, Radix/shadcn, and lucide with changelog review.
 
 ## Round 2

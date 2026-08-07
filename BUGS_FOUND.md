@@ -1,13 +1,13 @@
 # Bugs Found
 
-## Current status (verified 2026-07-31)
+## Current status (verified 2026-08-07)
 
 - Open: BUG-001 only.
 - Resolved history: BUG-002 remains below for traceability and is not an open issue.
 
 ## Findings
 
-- BUG-001 (open): `apps/web/src/components/auth/login-button.tsx` sets `loading` to `true` before `authClient.signIn.social(...)` and never resets it or reports an error if sign-in fails. Repro: block the auth request or force the Better Auth client call to reject, then click "Continue with Discord"; the button remains disabled on "Redirecting...".
+- BUG-001 (open): `apps/web/src/components/auth/login-button.tsx` sets `loading` to `true` before `authClient.signIn.social(...)` and never resets it or reports an error if sign-in fails. Source tracing and a passing MSW-based test verify that `signIn.social` rejects only for a network-level fetch failure because `catchAllError` is not enabled by the default client configuration. A normal server-side auth failure instead resolves as `{ data: null, error: { ... } }` under `@better-fetch/fetch`'s `throw: false` default, and the component ignores that result entirely. This is a second, distinct failure path omitted by the original rejection-only repro and is likely more common in practice for OAuth denial or provider downtime than a raw network failure. Regression coverage now exists in `apps/web/src/components/auth/login-button.test.tsx`: two currently passing characterization tests cover the network rejection and resolved error response, and they pass because they document the existing bug, not because it is fixed.
 - BUG-002: `apps/web/src/lib/discord-api.ts` `avatarUrl` computed `BigInt(user.id)`, so malformed/non-numeric ids threw before a fallback avatar URL could be returned. Repro before DED-001: call `avatarUrl({ id: "not-a-snowflake", avatar: null })`. Status: resolved by removing the unreferenced helper in DED-001.
 
 ## Current repository concern
