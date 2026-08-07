@@ -2,7 +2,7 @@
   "name": "guild0",
   "private": true,
   "scripts": {
-    "check": "pnpm format:check && pnpm lint && pnpm check-types && pnpm build",
+    "check": "pnpm format:check && pnpm lint && pnpm check-types && pnpm build && pnpm test",
     "build": "turbo run build",
     "dev": "turbo run dev",
     "dev:web": "pnpm --filter web dev",
@@ -12,6 +12,7 @@
     "format": "turbo run format",
     "format:check": "turbo run format:check",
     "check-types": "turbo run check-types",
+    "test": "turbo run test",
     "db:generate": "pnpm --filter @guild0/db db:generate",
     "db:migrate": "pnpm --filter @guild0/db db:migrate",
     "db:push": "pnpm --filter @guild0/db db:push",

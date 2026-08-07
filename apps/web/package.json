@@ -10,7 +10,8 @@
     "lint": "biome lint",
     "format": "biome format --write",
     "format:check": "biome check --linter-enabled=false --assist-enabled=false",
-    "check-types": "next typegen && tsc --noEmit"
+    "check-types": "next typegen && tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
     "@guild0/auth": "workspace:",
@@ -26,11 +27,19 @@
     "@biomejs/biome": "2.4.15",
     "@guild0/tsconfig": "workspace:",
     "@tailwindcss/postcss": "4.3.0",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/jest-dom": "7.0.0",
+    "@testing-library/react": "16.3.2",
     "@types/node": "25.8.0",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
+    "@vitejs/plugin-react": "6.0.5",
     "babel-plugin-react-compiler": "1.0.0",
+    "jsdom": "30.0.1",
+    "msw": "2.15.0",
     "tailwindcss": "4.3.0",
-    "typescript": "5.9.2"
+    "typescript": "5.9.2",
+    "vite-tsconfig-paths": "6.1.1",
+    "vitest": "4.1.10"
   }
 }
