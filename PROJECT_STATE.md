@@ -42,7 +42,7 @@ Use `pnpm db:generate`, `pnpm db:migrate`, `pnpm db:push`, or `pnpm db:studio` o
 
 ## 6. Development and verification
 
-**Current status note (2026-08-07):** a focused Vitest harness is now implemented in `apps/web`, and fixing BUG-001 is the recommended next task now that its two failure modes have characterization coverage.
+**Current status note (2026-08-07):** a focused Vitest harness is implemented in `apps/web`, and BUG-001 is resolved with coverage for both pre-redirect failures, the message-less fallback, and the non-redirecting success path. Post-provider OAuth error ownership remains an undecided investigation under NHI-007.
 
 Use Node.js 22+ and pnpm 11.1.1 (`packageManager` is pinned). Use plain `pnpm` commands after the pinned version is available; Corepack is an optional one-time activation mechanism.
 
@@ -73,7 +73,6 @@ The documented web release sequence is build (`pnpm build:web`), separate migrat
 
 ## 8. Known bugs and risks
 
-- **BUG-001:** if Discord sign-in fails, the login button stays disabled because it never clears its loading state or reports an error. Two characterization tests in `apps/web/src/components/auth/login-button.test.tsx` intentionally pass while proving the current bug exists rather than fixing it: one covers a network-level fetch failure that rejects and causes an unhandled promise rejection, and one covers a normal server-side auth error that resolves as `{ data: null, error: { ... } }` and is silently ignored. Better Auth's client rejects only for the network-level failure; bad OAuth responses and provider errors take the resolved-error-object path, which is arguably the more common real-world failure mode.
 - The tracked initial migration creates `account.updated_at` as non-null without a database default, while the current Drizzle schema declares `defaultNow()`. This schema/migration drift is untested and can make a fresh database differ from the declared model.
 - Package-manager tooling is pinned to pnpm 11.1.1; any future root/child version divergence should be treated as an environment mismatch.
 - Role values are stored and rendered but are not enforced as permissions; future management routes need server-side authorization at each data/mutation boundary.
@@ -87,6 +86,7 @@ The documented web release sequence is build (`pnpm build:web`), separate migrat
 - Logging and observability policy/destination.
 - **Resolved (NHI-005):** Vitest is the selected test framework and is scoped to `apps/web` only.
 - Dependency-upgrade cadence.
+- **NHI-007 (open investigation, not a confirmed bug):** Decide which route should own post-Discord-redirect OAuth failures such as token exchange, profile fetch, account linking, and session creation. This pre-redirect fix does not handle them. Because `LoginButton` does not pass `errorCallbackURL` and Better Auth's `onAPIError.errorURL` is not configured, they currently fall back to Better Auth's own `/api/auth/error` route; no Guild0-owned route currently reads a resulting error query parameter. Decide whether `LoginButton` should pass `errorCallbackURL`, whether `onAPIError.errorURL` should be configured, and how development's Better Auth error page and production's redirect behavior should be unified.
 
 The CI-provider choice is resolved for the current repository: pull-request GitHub Actions is tracked. Revisit CI secrets only when it needs real external-service coverage.
 
@@ -96,7 +96,7 @@ Foundational monorepo configuration, shared packages, database modeling/migratio
 
 ## 11. Recommended next task
 
-Fix BUG-001 now that regression coverage exists for both failure modes: the unhandled rejection caused by a network-level fetch failure and the resolved error object returned for a normal server-side auth failure. Update the characterization tests to assert the corrected recovery and error-reporting behavior while keeping guild management features, bot implementation, migrations, and dependency upgrades out of scope.
+Investigate and decide NHI-007 without assuming it is a confirmed bug: choose which Guild0-owned route should present post-Discord-redirect OAuth failures, whether `LoginButton` should pass `errorCallbackURL`, whether Better Auth's `onAPIError.errorURL` should be configured, and how the development error page and production redirect behavior should be unified. No current Guild0-owned route receives or reads such an error callback parameter.
 
 ## 12. Important files for future review
 
